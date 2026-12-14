@@ -33,7 +33,8 @@ the executable asks tmux for its current pane. Pane metadata and key commands
 are explicitly targeted at that pane, so the pane count is scoped to its
 window rather than relying on tmux's implicit default target.
 
-When the foreground command is `tmux.repl.input`, the lower and upper bindings
-forward Alt+J/K to the input process even in a multi-pane window. This lets the
-REPL use those keys as input-selection aliases without breaking pane movement
-for other applications.
+When the foreground command is `tmux.repl.input` or `tmux.repl.output`,
+the lower and upper bindings forward Alt+J/K into that pane even in a
+multi-pane window. The Output frontend relays those keys to Input, which owns
+the command history and publishes the selected input. Other applications keep
+the normal pane-movement behavior.
