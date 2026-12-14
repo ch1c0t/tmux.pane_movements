@@ -1,5 +1,6 @@
-def self.forward_to_repl_input?(application : String, direction : Symbol) : Bool
-  application == "tmux.repl.input" && (direction == :lower || direction == :upper)
+def self.forward_to_repl_frontend?(application : String, direction : Symbol) : Bool
+  (application == "tmux.repl.input" || application == "tmux.repl.output") &&
+    (direction == :lower || direction == :upper)
 end
 
 def self.keys_for(application : String, movement : Movement::Definition) : Array(String)
